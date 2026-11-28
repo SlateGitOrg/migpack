@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "migpack"
+version = "0.1.0"
+description = "Plans NVIDIA MIG layouts for a Kubernetes inference fleet by exact start-slot placement and a MILP."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "migpack contributors" }]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "hypothesis>=6.100", "ruff>=0.5"]
+
+[project.scripts]
+migpack = "migpack.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/migpack"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
